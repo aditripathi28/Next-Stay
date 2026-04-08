@@ -1,0 +1,39 @@
+<% layout("/layouts/boilerplate") %>
+
+<section class="show-page">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
+            <p class="show-eyebrow">Stay Details</p>
+            <h1 class="show-heading"><%= listing.title %></h1>
+
+            <div class="show-shell">
+                <div class="show-media">
+                    <img src="<%= listing.image %>" class="show-img" alt="<%= listing.title %>">
+                </div>
+
+                <div class="show-content">
+                    <p class="show-price">Rs. <%= listing.price.toLocaleString("en-IN") %> <span>/ night</span></p>
+                    <p class="show-description"><%= listing.description %></p>
+
+                    <div class="show-meta">
+                        <div class="show-meta-item">
+                            <span class="show-meta-label">Location</span>
+                            <span class="show-meta-value"><%= listing.location %></span>
+                        </div>
+                        <div class="show-meta-item">
+                            <span class="show-meta-label">Country</span>
+                            <span class="show-meta-value"><%= listing.country %></span>
+                        </div>
+                    </div>
+
+                    <div class="show-actions">
+                        <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark show-btn">Edit Listing</a>
+                        <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+                            <button class="btn btn-outline-dark show-btn">Delete</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
