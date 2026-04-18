@@ -223,3 +223,52 @@ footer {
   border-radius: 999px;
   font-weight: 600;
 }
+
+.show-review-card {
+  border: 1px solid #e8e8e8;
+  border-radius: 0.9rem;
+  background-color: #ffffff;
+  margin-bottom: 0.85rem;
+}
+
+.show-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.show-review-body {
+  padding: 0.9rem 1rem;
+}
+
+.show-review-title {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+.show-review-comment {
+  margin: 0 0 0.5rem;
+  color: #4f4f4f;
+  line-height: 1.5;
+}
+
+.show-review-rating {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #3f3f3f;
+}
+
+.show-review-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 0.7rem;
+}
+
+@media (max-width: 768px) {
+  .show-review-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -32,6 +32,46 @@
                             <button class="btn btn-outline-dark show-btn">Delete</button>
                         </form>
                     </div>
+                    <div class="col-8">
+                        <hr>
+                        <h4>Leave a Review</h4>
+                        <form action="/listings/<%= listing._id %>/reviews" method="POST" novalidate class="needs-validation">
+                            <div class="mb-3 mt-3">
+                                <label for="rating" class="form-label">Rating</label>
+                                <input type="range" min="1" max="5" name="review[rating]" id="rating" class="form-range">
+                            </div>
+                            <div class="mb-3 mt-3">
+                                <label for="comment" class="form-label">Comments</label>
+                                <textarea name="review[comment]" id="comment"
+                                cols="30" rows="5 " class="form-control" required ></textarea>
+                                <div class="invalid-feedback">
+                                    Please provide a comment.
+                                </div>
+                            </div>
+                            <button class="btn btn-outline-dark">Submit</button>
+                        </form>
+
+                        <hr/>
+
+                        <p> <b>All Reviews</b></p>
+                    
+                        <div class="show-review-grid">
+                            <% for(let review of reviews) { %>
+                               <div class="show-review-card">
+                               <div class="show-review-body">
+                                    <h5 class="show-review-title">John Doe</h5>
+                                    <p class="show-review-comment"><%= review.comment %></p>
+                                    <p class="show-review-rating">Rating: <%= review.rating %>/5</p>
+                                    <form class="show-review-actions" method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+                                        <button class="btn btn-sm btn-outline-dark">Delete</button> 
+                                    </form>
+                                </div>
+                               </div> 
+                            <% } %>  
+                        </div>
+                        
+
+                    </div>
                 </div>
             </div>
         </div>
